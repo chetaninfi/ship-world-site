@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../config/site';
+---
+<Layout title="Contact | Ship World" description="Request a freight quote or contact the Ship World team in Navi Mumbai.">
+  <section class="mx-auto grid max-w-7xl gap-12 px-4 py-16 lg:grid-cols-2">
+    <div><h1 class="text-4xl font-bold">Talk to our team</h1>
+      <p class="mt-4 max-w-md">{site.address}</p></div>
+    <ContactForm />
+  </section>
+</Layout>

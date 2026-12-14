@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { waLink } from '../config/site';
+const slides = [
+  { img: '/images/slide-1.jpg', h: 'Ocean freight, FCL and LCL, on schedule', p: 'Container shipping from Indian ports to 50+ countries, with rates quoted in writing before cargo moves.' },
+  { img: '/images/slide-2.jpg', h: 'Customs cleared before your cargo lands', p: 'A dedicated customs team handles documentation and compliance so shipments do not sit at the port.' },
+  { img: '/images/slide-3.jpg', h: 'Project cargo and heavy lift, planned end to end', p: 'Route surveys, permits and oversized transport for machinery, cranes and plant equipment.' },
+];
+const services = [
+  ['Ocean freight', 'FCL and LCL shipments and bulk cargo.'], ['Air freight', 'Time-sensitive and high-value consignments.'],
+  ['Customs clearance', 'Import and export documentation and compliance.'], ['Rail freight', 'Cross-border rail with road connections.'],
+  ['Warehousing', 'Storage, packaging, inventory and distribution.'], ['Project cargo', 'Heavy lift and over-dimensional consignments.'],
+];
+const stats = [['35+', 'years in freight forwarding'], ['150+', 'partner warehouses, ports and carriers'], ['50+', 'countries served']];
+const quotes = [
+  ['They manage all cargo types from the smallest to over-dimension consignments. We have used them as our single window for years.', 'Raghavendra Giri'],
+  ['Our boom lifts and cranes are high-value assets. Cargo Cloud handled them carefully, at the fastest transit time and the most economical rate.', 'Manoj Kanojia'],
+  ['Timely, reliable service with great support and smart LR and SMS updates.', 'Tarasingh Bisht'],
+];
+---
+<Layout title="Ship World | Freight forwarding and logistics, Navi Mumbai" description="Ocean, air, rail and road freight, customs clearance, warehousing and project cargo from Navi Mumbai to 50+ countries.">
+  <section data-slider class="relative h-[34rem] overflow-hidden bg-ink text-white md:h-[40rem]" aria-roledescription="carousel" aria-label="Featured services">
+    {slides.map((s, i) => (
+      <div data-slide class:list={['absolute inset-0 bg-cover bg-center transition-opacity duration-700', i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0']} style={`background-image:url(${s.img})`}>
+        <div class="corrugated absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/10"></div>
+        <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4">
+          <h1 class="max-w-2xl text-4xl font-bold leading-tight md:text-6xl">{s.h}</h1>
+          <p class="mt-5 max-w-xl text-lg text-white/90">{s.p}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#quote" class="bg-brand-dark px-6 py-3 font-bold hover:bg-white hover:text-ink">Get a quote</a>
+            <a href={waLink()} class="border border-white/70 px-6 py-3 font-bold hover:bg-white hover:text-ink">Ask on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    ))}
+    <div class="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-3">
+      <button data-prev class="px-2 text-2xl" aria-label="Previous slide">‹</button>
+      {slides.map((_, i) => <button data-dot class="h-2.5 w-8 bg-white/40 aria-[current=true]:bg-brand" aria-label={`Slide ${i + 1}`}></button>)}
+      <button data-next class="px-2 text-2xl" aria-label="Next slide">›</button>
+    </div>
+  </section>
+
+  <section class="bg-brand text-white corrugated">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-center sm:grid-cols-3">
+      {stats.map(([n, l]) => <div><p class="font-display text-5xl font-bold">{n}</p><p class="mt-1 font-semibold">{l}</p></div>)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-20">
+    <h2 class="max-w-xl text-3xl font-bold md:text-4xl">Every mode, one team handling it</h2>
+    <p class="mt-3 max-w-xl">Choose a single service or let us plan the whole route from pickup to delivery.</p>
+    <div class="mt-10 grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map(([t, d]) => (
+        <a href="/services" class="group bg-white p-8 hover:bg-mist">
+          <h3 class="border-l-4 border-brand pl-3 text-2xl font-semibold">{t}</h3>
+          <p class="mt-3">{d}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="quote" class="bg-mist py-20">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <h2 class="text-3xl font-bold md:text-4xl">Request a quote</h2>
+        <p class="mt-3">Share the route and cargo details. We reply with a rate, usually within one working day.</p>
+      </div>
+      <div class="lg:col-span-3"><ContactForm /></div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-20">
+    <h2 class="text-3xl font-bold md:text-4xl">What shippers say</h2>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      {quotes.map(([q, n]) => (
+        <figure class="border-t-4 border-brand pt-5"><blockquote>{q}</blockquote><figcaption class="mt-4 font-bold">{n}</figcaption></figure>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const root = document.querySelector('[data-slider]')!;
+  const slides = [...root.querySelectorAll('[data-slide]')] as HTMLElement[];
+  const dots = [...root.querySelectorAll('[data-dot]')] as HTMLElement[];
+  let i = 0, t: number | undefined;
+  const show = (n: number) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('opacity-100', k === i); s.classList.toggle('opacity-0', k !== i); s.classList.toggle('pointer-events-none', k !== i); s.setAttribute('aria-hidden', String(k !== i)); });
+    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+  };
+  const auto = () => { clearInterval(t); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(() => show(i + 1), 6000); };
+  root.querySelector('[data-prev]')!.addEventListener('click', () => { show(i - 1); auto(); });
+  root.querySelector('[data-next]')!.addEventListener('click', () => { show(i + 1); auto(); });
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); auto(); }));
+  show(0); auto();
+</script>
