@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  icon: string;   // path to icon (svg/png) in /public
+  //number: string; // "01", "02"...
+  href?: string;
+}
+
+const { title, description, image, icon, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class="group relative mt-8 block rounded-[10px_10px_10px_10px] bg-white px-6 pb-8 shadow-lg"
+>
+  <!-- Image pokes above the card -->
+  <img
+    src={image}
+    alt={title}
+    loading="lazy"
+    class="mt-6 h-60 w-full rounded-[10px] object-cover"
+  />
+
+  <div class="mt-6 flex gap-5">
+    <!-- Icon with offset pale shadow -->
+    <div class="relative h-20 w-20 shrink-0">
+      <div class="absolute inset-0 translate-x-2 translate-y-2 rounded-[10px_10px_10px_10px] bg-[#cccccc]"></div>
+      <div class="relative flex h-full w-full items-center justify-center rounded-[10px_10px_10px_10px] bg-[#FF5A12]">
+        <img src={icon} alt="" class="h-20 w-20" />
+      </div>
+    </div>
+
+    <div class="relative z-10">
+      <h3 class="text-2xl font-bold text-[#0B3D6B]">{title}</h3>
+      <p class="mt-2 leading-7 text-gray-500">{description}</p>
+    </div>
+  </div>
+
+  <!-- Outlined number -->
+  <span
+    class="pointer-events-none absolute bottom-3 left-6 select-none text-7xl font-extrabold leading-none text-transparent"
+    style="-webkit-text-stroke: 2px #404040;"
+    aria-hidden="true"
+  >
+    //
+  </span>
+</Tag>

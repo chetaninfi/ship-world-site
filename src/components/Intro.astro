@@ -1,0 +1,43 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { eyebrow, title, description, image, imageAlt = '' } = Astro.props;
+---
+
+<section class="bg-white py-16 md:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
+    <div>
+      {eyebrow && (
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-[#C8561B]">
+          {eyebrow}
+        </p>
+      )}
+      <h1 class="text-3xl font-bold leading-tight text-gray-900 md:text-5xl">
+        {title}
+      </h1>
+      <p class="mt-5 text-lg text-gray-600">
+        {description}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+                <Button size="sm" href="/about">Learn more</Button>
+      </div>
+    </div>
+
+    {image && (
+      <img
+        src={image}
+        alt={imageAlt}
+        class="w-full rounded-[5px] object-cover"
+        loading="eager"
+      />
+    )}
+  </div>
+</section>

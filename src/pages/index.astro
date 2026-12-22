@@ -2,24 +2,27 @@
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { waLink } from '../config/site';
+import Button from '../components/Button.astro';
+import Intro from '../components/Intro.astro';
+
 const slides = [
-  { img: '/images/slide-1.jpg', h: 'Ocean freight, FCL and LCL, on schedule', p: 'Container shipping from Indian ports to 50+ countries, with rates quoted in writing before cargo moves.' },
-  { img: '/images/slide-2.jpg', h: 'Customs cleared before your cargo lands', p: 'A dedicated customs team handles documentation and compliance so shipments do not sit at the port.' },
-  { img: '/images/slide-3.jpg', h: 'Project cargo and heavy lift, planned end to end', p: 'Route surveys, permits and oversized transport for machinery, cranes and plant equipment.' },
+  { img: 'images/slider-1.png', h: 'Ocean freight, FCL and LCL, on schedule', p: 'Container shipping from Indian ports to 50+ countries, with rates quoted in writing before cargo moves.' },
+  { img: 'images/warehouse.webp', h: 'Customs cleared before your cargo lands', p: 'A dedicated customs team handles documentation and compliance so shipments do not sit at the port.' },
+  { img: 'images/slider-3.webp', h: 'Project cargo and heavy lift, planned end to end', p: 'Route surveys, permits and oversized transport for machinery, cranes and plant equipment.' },
 ];
 const services = [
   ['Ocean freight', 'FCL and LCL shipments and bulk cargo.'], ['Air freight', 'Time-sensitive and high-value consignments.'],
   ['Customs clearance', 'Import and export documentation and compliance.'], ['Rail freight', 'Cross-border rail with road connections.'],
   ['Warehousing', 'Storage, packaging, inventory and distribution.'], ['Project cargo', 'Heavy lift and over-dimensional consignments.'],
 ];
-const stats = [['35+', 'years in freight forwarding'], ['150+', 'partner warehouses, ports and carriers'], ['50+', 'countries served']];
+const stats = [['5+', 'years in freight forwarding'], ['50+', 'partner warehouses, ports and carriers'], ['50+', 'countries served']];
 const quotes = [
   ['They manage all cargo types from the smallest to over-dimension consignments. We have used them as our single window for years.', 'Raghavendra Giri'],
   ['Our boom lifts and cranes are high-value assets. Cargo Cloud handled them carefully, at the fastest transit time and the most economical rate.', 'Manoj Kanojia'],
   ['Timely, reliable service with great support and smart LR and SMS updates.', 'Tarasingh Bisht'],
 ];
 ---
-<Layout title="Ship World Pvt. Ltd| Freight forwarding and logistics, Navi Mumbai" description="Ocean, air, rail and road freight, customs clearance, warehousing and project cargo from Navi Mumbai to 50+ countries.">
+<Layout title="Shipsa Global Logistics | Freight forwarding and logistics, Navi Mumbai" description="Ocean, air, rail and road freight, customs clearance, warehousing and project cargo from Navi Mumbai to 50+ countries.">
   <section data-slider class="relative h-[34rem] overflow-hidden bg-ink text-white md:h-[40rem]" aria-roledescription="carousel" aria-label="Featured services">
     {slides.map((s, i) => (
       <div data-slide class:list={['absolute inset-0 bg-cover bg-center transition-opacity duration-700', i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0']} style={`background-image:url(${s.img})`}>
@@ -27,10 +30,12 @@ const quotes = [
         <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4">
           <h1 class="max-w-2xl text-4xl font-bold leading-tight md:text-6xl">{s.h}</h1>
           <p class="mt-5 max-w-xl text-lg text-white/90">{s.p}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#quote" class="bg-brand-dark px-6 py-3 font-bold hover:bg-white hover:text-ink">Get a quote</a>
-            <a href={waLink()} class="border border-white/70 px-6 py-3 font-bold hover:bg-white hover:text-ink">Ask on WhatsApp</a>
-          </div>
+<div class="flex flex-wrap gap-4">
+  <Button href="/contact">Get a quote</Button>
+  <Button variant="outline" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">
+    Ask on WhatsApp
+  </Button>
+</div>
         </div>
       </div>
     ))}
@@ -40,7 +45,13 @@ const quotes = [
       <button data-next class="px-2 text-2xl" aria-label="Next slide">›</button>
     </div>
   </section>
-
+<Intro
+  eyebrow="Welcome to Shipsa Global Logistics"
+  title="Be Globaly Connected"
+  description="Based in Vadodara, Gujarat’s thriving industrial hub, we provide reliable freight forwarding and end-to-end logistics solutions tailored to keep your supply chain moving smoothly across domestic and global markets. Combining deep local expertise with a trusted international network, we ensure your cargo arrives safely, efficiently, and on schedule every time."
+  image="/images/Multimodal-Logistics-Hub.webp"
+  imageAlt="Ship World logistics"
+/>
   <section class="bg-brand text-white corrugated">
     <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-center sm:grid-cols-3">
       {stats.map(([n, l]) => <div><p class="font-display text-5xl font-bold">{n}</p><p class="mt-1 font-semibold">{l}</p></div>)}

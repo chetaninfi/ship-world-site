@@ -1,15 +1,15 @@
 // Edit company details and menu here once; header, top bar, footer and forms all read from this file.
 export const site = {
-  name: 'Ship World',
-  tagline: 'Freight forwarding, customs clearance and project cargo from Navi Mumbai.',
-  phones: [{ label: '+91 70468 77007', href: '+917046877007' }, { label: '+91 80008 77007', href: '+918000877007' }],
-  emails: ['khushboo@cargocloud.world', 'amit@cargocloud.world'],
-  address: 'Office No. A216, Shiv Chamber, Sector 11, CBD Belapur, Navi Mumbai 400614, Maharashtra',
-  whatsapp: '918347111113',
-  linkedin: 'https://www.linkedin.com/company/cargo-cloud-pvt-ltd/',
+  name: 'Shipsa Global Logistics',
+  tagline: 'Freight forwarding, customs clearance and project cargo from Vadodara.',
+  phones: [{ label: '+91 99248 40681', href: '+919924840681' }, { label: '+91 99248 40681', href: '+919924840681' }],
+  emails: ['email@email.com', 'order@email.com'],
+  address: 'C-304, Siddharth Annexe-3 Nr.Hotel Plazzo, Dhumad Crossing, NH-48, Vadodara, Gujarat, India, 391740',
+  whatsapp: '9193769 40681',
+  linkedin: 'https://www.linkedin.com/company/#/',
   formKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
   nav: [
-    { label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Why us', href: '/why-us' },
+    { label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Why us', href: '/why' },
     { label: 'Services', href: '/services' }, { label: 'Contact', href: '/contact' },
   ],
 };

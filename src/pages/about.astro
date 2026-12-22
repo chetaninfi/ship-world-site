@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { waLink } from '../config/site';
+const stats = [['5+', 'years in freight forwarding'], ['50+', 'partner warehouses, ports and carriers'], ['50+', 'countries served']];
+const principles = [
+  ['One point of contact', 'A single team plans, books and follows your shipment from pickup to delivery.'],
+  ['Rates in writing', 'You get a clear quote before cargo moves, with no surprise charges at the port.'],
+  ['Compliance first', 'Customs documentation and regulations are handled correctly the first time.'],
+];
+---
+<Layout title="About - Shipsa Global Logistics | Freight forwarding, Vadodara" description="Shipsa Global Logistics is a Vadodara freight forwarder handling ocean, air, rail and road cargo, customs clearance and project cargo to 50+ countries.">
+  <section class="corrugated bg-ink py-20 text-white">
+    <div class="mx-auto max-w-7xl px-4">
+      <p class="font-semibold text-brand">About us</p>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold md:text-6xl">Moving cargo across 50+ countries from Vadodara</h1>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2">
+    <div class="space-y-5 text-lg">
+      <h2 class="text-3xl font-bold md:text-4xl">Who we are</h2>
+      <p>Shipsa Global Logistics is a freight forwarding and logistics company based in Vadodara. We move cargo by ocean, air, rail and road, and handle customs clearance, warehousing and project cargo under one roof.</p>
+      <p>From a single pallet to over-dimensional machinery, our team plans each shipment around your schedule and budget, supported by a network of 150+ partner warehouses, ports and carriers.</p>
+      <a href="/services" class="inline-block font-bold text-brand-dark underline underline-offset-4 hover:text-ink">See our services</a>
+    </div>
+    <!-- Add public/images/about.jpg (warehouse, port or team photo) -->
+    <div class="aspect-[4/3] bg-ink rounded-[5px_5px_5px_5px] bg-cover bg-center" style="background-image:url(/images/about-shipsa.webp)" role="img" aria-label="Shipsa Global Logistics team and cargo operations"></div>
+  </section>
+
+  <section class="corrugated bg-brand text-white">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-center sm:grid-cols-3">
+      {stats.map(([n, l]) => <div><p class="font-display text-5xl font-bold">{n}</p><p class="mt-1 font-semibold">{l}</p></div>)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-20">
+    <h2 class="text-3xl font-bold md:text-4xl">How we work</h2>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      {principles.map(([t, d]) => (
+        <div class="border-t-4 border-brand pt-5"><h3 class="text-2xl font-semibold">{t}</h3><p class="mt-3">{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-mist py-16 text-center">
+    <div class="mx-auto max-w-2xl px-4">
+      <h2 class="text-3xl font-bold">Have a shipment to plan?</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="/#quote" class="bg-brand-dark px-6 py-3 font-bold text-white hover:bg-ink">Get a quote</a>
+        <a href={waLink()} class="border border-ink px-6 py-3 font-bold hover:bg-ink hover:text-white">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,5 +1,7 @@
 ---
 import { site } from '../config/site';
+import Button from '../components/Button.astro';
+
 const f = 'w-full border border-ink/25 bg-white px-3 py-2.5 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40';
 ---
 <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-4 sm:grid-cols-2">
@@ -14,5 +16,7 @@ const f = 'w-full border border-ink/25 bg-white px-3 py-2.5 focus:border-brand f
     <select name="mode" class={f}><option>Ocean</option><option>Air</option><option>Road</option><option>Rail</option><option>Not sure</option></select></label>
   <label class="block">Route (from – to)<input name="route" class={f} placeholder="Nhava Sheva – Jebel Ali" /></label>
   <label class="block sm:col-span-2">Cargo details<textarea name="message" rows="4" class={f} placeholder="Cargo type, weight, volume, Incoterms"></textarea></label>
-  <button class="sm:col-span-2 bg-brand-dark px-6 py-3 font-bold text-white hover:bg-ink sm:justify-self-start">Send enquiry</button>
+ <!-- <button class="sm:col-span-2 bg-brand-dark px-6 py-3 font-bold text-white hover:bg-ink sm:justify-self-start">Send enquiry</button>-->
+    <Button class="sm:col-span-2 bg-brand-dark px-6 py-3 font-bold text-white hover:bg-ink sm:justify-self-start" href="/contact">Get a quote</Button>
+
 </form>

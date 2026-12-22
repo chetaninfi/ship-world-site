@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const services = [
+  { title: 'Air Freight', description: 'Fast and secure air cargo solutions for time-critical shipments worldwide.', image: '/images/services/air.webp', icon: '/images/icons/air-g1.webp' },
+  { title: 'Ocean Freight', description: 'Reliable ocean freight services including FCL & LCL ensuring cost-effective, secure, timely delivery.', image: '/images/services/ocean-freight.webp', icon: '/images/icons/ocen-g2.webp' },
+  { title: 'Road Transport', description: 'Door-to-door trucking and last-mile delivery across the country.', image: '/images/services/road-transport.webp', icon: '/images/icons/road-g2.webp' },
+  { title: 'Customs Clearance', description: 'Hassle-free import and export documentation and customs handling.', image: '/images/services/customes.webp', icon: '/images/icons/customs-g2.webp' },
+  { title: 'Warehousing', description: 'Safe storage, inventory management and distribution services.', image: '/images/services/warehousing.webp', icon: '/images/icons/wearhouse-g2.webp' },
+  { title: 'Project Cargo', description: 'Specialised handling of oversized and heavy cargo with end-to-end planning.', image: '/images/services/project-cargo.webp', icon: '/images/icons/project-g2.webp' },
+];
+---
+
+<Layout title="Our Services" description="Air, ocean and road freight, customs clearance, warehousing and project cargo services.">
+  <section class="bg-[#17507A] py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-4">
+      <h1 class="mb-14 text-center text-3xl font-bold text-white md:text-5xl">Our Services</h1>
+
+      <div class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <ServiceCard
+            {...s}
+            number={String(i + 1).padStart(2, '0')}
+            href="/contact"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
