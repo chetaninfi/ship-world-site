@@ -5,11 +5,12 @@ interface Props {
   eyebrow?: string;
   title: string;
   description: string;
+  description2: string;
   image?: string;
   imageAlt?: string;
 }
 
-const { eyebrow, title, description, image, imageAlt = '' } = Astro.props;
+const { eyebrow, title, description, description2, image, imageAlt = '' } = Astro.props;
 ---
 
 <section class="bg-white py-16 md:py-24">
@@ -25,6 +26,9 @@ const { eyebrow, title, description, image, imageAlt = '' } = Astro.props;
       </h1>
       <p class="mt-5 text-lg text-gray-600">
         {description}
+      </p>
+      <p class="mt-5 text-lg text-gray-600">
+        {description2}
       </p>
       <div class="mt-8 flex flex-wrap gap-4">
                 <Button size="sm" href="/about">Learn more</Button>
