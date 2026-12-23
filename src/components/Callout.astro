@@ -1,0 +1,7 @@
+---
+const { label = 'In practice', class: cls = '' } = Astro.props;
+---
+<aside class:list={['border-l-8 border-ink bg-mist px-8 py-10 md:px-12 md:py-12 rounded-r-2xl', cls]}>
+  <p class="text-sm font-bold uppercase tracking-[0.25em] text-brand-dark">{label}</p>
+  <p class="mt-6 text-xl leading-relaxed"><slot /></p>
+</aside>

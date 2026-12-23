@@ -17,10 +17,7 @@ const path = Astro.url.pathname;
       {site.nav.map((i) => (
         <a href={i.href} class:list={['font-semibold hover:text-brand-dark', path === i.href && 'text-brand-dark']}>{i.label}</a>
       ))}
-    <!--  <a href="/#quote" class="bg-brand-dark px-5 py-2.5 font-bold text-white hover:bg-ink">Get a quote</a> 
-        <Button variant="small" class="bg-brand-dark px-5 py-2.5 font-bold text-white hover:bg-ink" href="/#quote">Get a quote</Button>-->
-        <Button class="text-white" size="sm" href="/#quote">Get a quote</Button>
-
+           <Button class="text-white" size="sm" href="/#quote">Get a quote</Button>
     </nav>
     <button id="menu-btn" class="lg:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>

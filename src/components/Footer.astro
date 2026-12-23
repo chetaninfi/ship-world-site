@@ -4,7 +4,12 @@ import { site } from '../config/site';
 <footer class="corrugated bg-ink text-white/85">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-3">
     <div>
-      <p class="font-display text-2xl font-bold text-white">{site.name}</p>
+      <p class="font-display text-2xl font-bold text-white">    <a href="/" class="flex items-center gap-2" aria-label={`${site.name} home`}>
+     
+     <!-- <span class="font-display text-2xl font-bold text-ink">{site.name}</span>-->
+     
+      <img src={`${import.meta.env.BASE_URL}images/logo-light.png`} alt="Shipsa Global" class="h-10">
+    </a></p>
       <p class="mt-3 max-w-xs">{site.tagline}</p>
     </div>
     <div>

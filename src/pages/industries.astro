@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+import IndustryCard from '../components/IndustryCard.astro';
+
+const industries = [
+  ['01', 'Manufacturing', 'Raw material inbound and finished goods outbound, scheduled to your production plan.'],
+  ['02', 'Engineering & Infrastructure', 'Machinery, fabricated structures and heavy equipment, handled with the right equipment.'],
+  ['03', 'Chemicals & Petrochemicals', 'Careful handling, compliant documentation and suitable equipment for sensitive cargo.'],
+  ['04', 'Pharmaceuticals & Healthcare', 'Time-sensitive consignments and temperature-aware planning for regulated supply chains.'],
+  ['05', 'Textiles & Apparel', 'Consolidated export shipments and seasonal volume peaks, moved on time.'],
+  ['06', 'FMCG & Retail', 'High-frequency, mixed-SKU distribution with warehousing and last-mile support.'],
+  ['07', 'Project Cargo & Heavy Equipment', 'Route surveys, permits and special trailers for ODC and out-of-gauge movements.'],
+  ['08', 'E-commerce & Consumer Goods', 'Fast, flexible movement for changing volumes and tighter delivery windows.'],
+  ['09', 'Automotive & Spare Parts', 'Line-feed and aftermarket shipments that keep production and service networks running.'],
+  ['10', 'Agro & Food Products', 'Seasonal export schedules, documentation and handling tailored to perishable cargo.'],
+];
+---
+  
+<Layout title="Our Services" description="Air, ocean and road freight, customs clearance, warehousing and project cargo services.">
+<section class="corrugated bg-ink py-20 text-white">
+    <div class="mx-auto max-w-7xl px-4">
+      <p class="font-semibold text-brand">Wide Experience</p>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold md:text-6xl">Experience across the sectors that move India.</h1>
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-4 py-20">
+  <h2 class="text-3xl font-bold md:text-4xl">Industries we serve</h2>
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    {industries.map(([n, t, d], i) => (
+      <IndustryCard number={n} title={t} accent={i % 2 === 0 ? 'brand' : 'ink'}>{d}</IndustryCard>
+    ))}
+  </div>
+</section>
+</Layout>

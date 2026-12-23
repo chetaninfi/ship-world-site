@@ -1,18 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { waLink } from '../config/site';
-const stats = [['5+', 'years in freight forwarding'], ['50+', 'partner warehouses, ports and carriers'], ['50+', 'countries served']];
+import Callout from '../components/Callout.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+const reasons = [
+  ['01', 'Years of experience', 'Long experience with shipments means we have seen the exceptions, and we plan for them.'],
+  ['02', 'Reliability that compounds', 'We commit to what is achievable, then deliver it. Consistent execution is why clients stay.'],
+  ['03', 'End-to-end solutions', 'Sea, air, road, customs, warehousing and last mile under one roof: fewer handovers, fewer excuses.'],
+  ['04', 'Personalised service', 'A named contact who knows your account, your cargo and your history with us.'],
+  ['05', 'Competitive Rates','We work with multiple carriers and agents, so we negotiate for you and pass the advantage on.'],
+  ['06', 'Realistic schedules', 'proactive updates and early warnings the moment a schedule shifts.'],
+  ['07', 'A Strong Network ','Long-established port agents, transporters, CFS and carrier relationships across India and overseas.'],
+  ['08', 'Customer-First Approach', 'proactive updates and early warnings the moment a schedule shifts.'],
+];
+
+const stats = [['18+', 'years in freight forwarding'], ['10', 'Service Lines'], ['7', 'Process Steps'], ['360°', 'Cargo Coverage']];
 const principles = [
-  ['One point of contact', 'A single team plans, books and follows your shipment from pickup to delivery.'],
-  ['Rates in writing', 'You get a clear quote before cargo moves, with no surprise charges at the port.'],
-  ['Compliance first', 'Customs documentation and regulations are handled correctly the first time.'],
+  ['Reliability', 'We do what we say, and we say it in advan.'],
+  ['Transparency', 'Clear pricing, honest timelines, no surprises.'],
+  ['Ownership', 'One point of contact,accountable end to end.'],
+  ['Partnership', 'A long-term relationship, not a transaction.'],
 ];
 ---
 <Layout title="Fast Freight & Logistics Services" description="Ship World delivers quick quotes, fast documentation and on-time cargo movement by air, ocean and road. See why businesses choose us for speed and reliability.">
   <section class="corrugated bg-ink py-20 text-white">
     <div class="mx-auto max-w-7xl px-4">
       <p class="font-semibold text-brand">Why us</p>
-      <h1 class="mt-2 max-w-3xl text-4xl font-bold md:text-6xl">Speed you can plan your business around.</h1>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold md:text-6xl">Eight reasons clients keep shipping with us.</h1>
     </div>
   </section>
 
@@ -32,16 +46,29 @@ const principles = [
   </section>
 
   <section class="corrugated bg-brand text-white">
-    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-center sm:grid-cols-3">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-center sm:grid-cols-4">
       {stats.map(([n, l]) => <div><p class="font-display text-5xl font-bold">{n}</p><p class="mt-1 font-semibold">{l}</p></div>)}
     </div>
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-20">
-    <h2 class="text-3xl font-bold md:text-4xl">How we work</h2>
-    <div class="mt-10 grid gap-8 md:grid-cols-3">
+    <h2 class="text-3xl font-bold md:text-4xl">Our Core Values</h2>
+    <div class="mt-10 grid gap-8 md:grid-cols-4">
       {principles.map(([t, d]) => (
         <div class="border-t-4 border-brand pt-5"><h3 class="text-2xl font-semibold">{t}</h3><p class="mt-3">{d}</p></div>
+      ))}
+    </div>
+  </section>
+<section class="mx-auto max-w-7xl px-4 py-20">
+<Callout label="In practice">
+  Our values are not a poster on the wall. They are the reason a client can call us on a Friday evening about a delayed vessel and get a straight answer, a plan and a follow-up on Monday morning.
+</Callout>
+</section>
+
+ <section class="mx-auto max-w-7xl px-4 py-20">
+    <div class="grid gap-6 md:grid-cols-2">
+      {reasons.map(([n, t, d], i) => (
+        <FeatureCard number={n} title={t} variant={Math.floor(i / 2) % 2 === 0 ? 'light' : 'tint'}>{d}</FeatureCard>
       ))}
     </div>
   </section>
